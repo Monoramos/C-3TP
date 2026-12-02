@@ -1,0 +1,51 @@
+/* Shared design tokens and resets. Every page uses this file. */
+:root {
+    --color-bg: #fdf8f3;
+    --color-surface: #ffffff;
+    --color-ink: #2b2433;
+    --color-muted: #6e6678;
+    --color-accent: #e8567f;
+    --color-accent-dark: #c23c63;
+    --color-border: #eadfe6;
+
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-display: "Trebuchet MS", "Segoe UI", sans-serif;
+
+    --space-1: 0.5rem;
+    --space-2: 1rem;
+    --space-3: 1.5rem;
+    --space-4: 2.5rem;
+    --radius: 10px;
+    --max-width: 1100px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background: var(--color-bg);
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+    line-height: 1.2;
+}
+
+.page {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-4) var(--space-2);
+}

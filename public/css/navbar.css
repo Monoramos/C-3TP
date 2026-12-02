@@ -1,0 +1,100 @@
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-surface);
+    border-bottom: 2px solid var(--color-border);
+}
+
+.navbar__brand {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    color: var(--color-accent);
+}
+
+.navbar__links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.navbar__links a {
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--color-muted);
+    padding: 0.25rem 0;
+    border-bottom: 2px solid transparent;
+}
+
+.navbar__links a:hover {
+    color: var(--color-ink);
+}
+
+/* NavLink adds .active to the link for the current page */
+.navbar__links a.active {
+    color: var(--color-ink);
+    border-bottom-color: var(--color-accent);
+}
+
+.navbar__links a.navbar__cart {
+    background: var(--color-accent);
+    color: #fff;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    border-bottom: none;
+}
+
+.navbar__links a.navbar__cart:hover {
+    background: var(--color-accent-dark);
+    color: #fff;
+}
+
+/* Mobile menu: hidden checkbox + label as the burger button */
+.navbar__toggle {
+    display: none;
+}
+
+.navbar__burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.navbar__burger span {
+    width: 24px;
+    height: 3px;
+    background: var(--color-ink);
+    border-radius: 2px;
+}
+
+@media (max-width: 640px) {
+    .navbar__burger {
+        display: flex;
+    }
+
+    .navbar__links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-2);
+        padding: var(--space-2) var(--space-3);
+        background: var(--color-surface);
+        border-bottom: 2px solid var(--color-border);
+    }
+
+    .navbar__toggle:checked~.navbar__links {
+        display: flex;
+    }
+}
