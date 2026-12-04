@@ -6,7 +6,7 @@ export default function Navbar() {
     return (
         <header className="navbar">
             <Link to="/" className="navbar__brand">
-                STORENAME
+                PinsR'us
             </Link>
 
             <input type="checkbox" id="nav-toggle" className="navbar__toggle" />

@@ -1,4 +1,4 @@
-.login__layout {
+.auth__layout {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: var(--space-5);
@@ -7,24 +7,25 @@
   align-items: start;
 }
 
-.login h2 {
+.auth h2 {
   font-size: 1rem;
   text-transform: uppercase;
 }
 
-.login__form {
+.auth__form {
   display: flex;
   flex-direction: column;
 }
 
-.login__form label {
+.auth__form label {
   margin: var(--space-2) 0 0.3rem;
   font-weight: 500;
   color: var(--color-black);
 }
 
-.login__form input[type="email"],
-.login__form input[type="password"] {
+.auth__form input[type="text"],
+.auth__form input[type="email"],
+.auth__form input[type="password"] {
   padding: 0.75rem 1rem;
   font-family: inherit;
   font-size: 0.9rem;
@@ -32,12 +33,12 @@
   border-radius: var(--radius);
 }
 
-.login__form input:focus {
+.auth__form input:focus {
   outline: 2px solid var(--color-black);
   outline-offset: 1px;
 }
 
-.login__row {
+.auth__row {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -47,7 +48,7 @@
   font-size: 0.8rem;
 }
 
-.login__form .login__remember {
+.auth__form .auth__remember {
   display: flex;
   align-items: center;
   gap: 0.4rem;
@@ -56,19 +57,19 @@
   color: var(--color-muted);
 }
 
-.login__forgot {
+.auth__forgot {
   color: var(--color-muted);
 }
 
 /* Side panel with the "create account" call to action */
-.login__new {
+.auth__new {
   padding: var(--space-3);
   border: 1px dotted var(--color-faint);
   border-radius: var(--radius);
 }
 
 @media (max-width: 800px) {
-  .login__layout {
+  .auth__layout {
     grid-template-columns: 1fr;
     gap: var(--space-4);
   }

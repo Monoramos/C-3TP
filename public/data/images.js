@@ -7,6 +7,17 @@ const files = import.meta.glob('/images/**/*.{png,jpg,jpeg,webp,svg,gif}', {
   import: 'default',
 });
 
+// siteImage('hero') -> URL of /images/hero.(jpg|jpeg|png|webp|svg), or null.
+// Used for the home page hero, category circles ('categories/<slug>') and the
+// stickers banner, so you never have to think about file extensions there.
+export function siteImage(name) {
+  for (const ext of ['jpg', 'jpeg', 'png', 'webp', 'svg']) {
+    const url = files[`/images/${name}.${ext}`];
+    if (url) return url;
+  }
+  return null;
+}
+
 // productImage('mushroom-moth.png') -> URL, or null if the file isn't there yet
 export function productImage(fileName) {
   return files[`/images/products/${fileName}`] ?? null;

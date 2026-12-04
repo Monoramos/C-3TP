@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import PinCard from '../components/PinCard.jsx';
+import { siteImage } from '../data/images.js';
 import { categories } from '../data/categories.js';
 import { featuredProducts, productsInCategory } from '../data/products.js';
 import '../css/home.css';
@@ -29,7 +30,9 @@ export default function Home() {
     <main>
       {/* Hero */}
       <section className="hero">
-        <div className="hero__art" role="img" aria-label="Pins on a gray sweatshirt (placeholder)" />
+        <div className="hero__art" role="img" aria-label="Pins on a gray sweatshirt">
+          {siteImage('hero') && <img src={siteImage('hero')} alt="" />}
+        </div>
         <div className="hero__copy">
           <h1>Pins with personality</h1>
           <p>Small-batch enamel pins, made to be worn on bags, jackets and hats.</p>
@@ -52,7 +55,11 @@ export default function Home() {
             {categories.map((c) => (
               <li key={c.slug}>
                 <Link to={`/shop/${c.slug}`} className="category">
-                  <span className="category__circle" style={{ background: c.tint }} />
+                  <span className="category__circle" style={{ background: c.tint }}>
+                    {siteImage(`categories/${c.slug}`) && (
+                      <img src={siteImage(`categories/${c.slug}`)} alt="" />
+                    )}
+                  </span>
                   <span className="category__name">{c.name}</span>
                   <span className="category__count">{productsInCategory(c.slug).length} items</span>
                 </Link>
@@ -100,7 +107,7 @@ export default function Home() {
             <thead>
               <tr>
                 <th></th>
-                <th>STORENAME</th>
+                <th>PinsR'us</th>
                 <th>Standard</th>
               </tr>
             </thead>
@@ -120,7 +127,9 @@ export default function Home() {
       {/* Stickers cross-sell */}
       <section className="section cross-sell">
         <div className="section__inner cross-sell__inner">
-          <span className="cross-sell__art" role="img" aria-label="Stickers (placeholder)" />
+          <span className="cross-sell__art" role="img" aria-label="Stickers">
+            {siteImage('stickers') && <img src={siteImage('stickers')} alt="" />}
+          </span>
           <div>
             <h2>Pair your pins with stickers</h2>
             <p>Matching designs for laptops, bottles and notebooks.</p>

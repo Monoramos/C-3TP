@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer__inner">
         <div>
-          <h3 className="footer__brand">STORENAME</h3>
+          <h3 className="footer__brand">PinsR'us</h3>
           <p>Small-batch enamel pins, designed by hand.</p>
         </div>
         <nav aria-label="Footer">
@@ -22,7 +22,7 @@ export default function Footer() {
           <Link to="/cart">Cart</Link>
         </nav>
       </div>
-      <p className="footer__copy">&copy; 2026 STORENAME. All rights reserved.</p>
+      <p className="footer__copy">&copy; 2026 PinsR'us. All rights reserved.</p>
     </footer>
   );
 }
