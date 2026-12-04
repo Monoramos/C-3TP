@@ -4,6 +4,9 @@ import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import Shop from './pages/Shop.jsx';
+import Login from './pages/Login.jsx';
+import Profile from './pages/Profile.jsx';
+import ProductPage from './product/ProductPage.jsx';
 
 // Stand-in until each real page is built, one at a time.
 function Placeholder({ title }) {
@@ -24,9 +27,10 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/shop/:category" element={<Shop />} />
-        <Route path="/product/:slug" element={<Placeholder title="Product" />} />
-        <Route path="/profile" element={<Placeholder title="Profile" />} />
-        <Route path="/login" element={<Placeholder title="Login" />} />
+        <Route path="/product/:slug" element={<ProductPage />} />
+        <Route path="/profile" element={<Profile />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Placeholder title="Create account" />} />
         <Route path="/cart" element={<Placeholder title="Cart" />} />
       </Routes>
       <Footer />

@@ -110,6 +110,18 @@ h3 {
   background: var(--color-text);
 }
 
+/* Outline variant for secondary actions */
+.btn--outline {
+  background: transparent;
+  color: var(--color-black);
+  border: 1px solid var(--color-black);
+}
+
+.btn--outline:hover {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
 /* Thin dotted rule between sections */
 .section {
   padding: var(--space-5) var(--space-2);

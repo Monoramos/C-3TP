@@ -1,0 +1,75 @@
+.login__layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-5);
+  max-width: 820px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.login h2 {
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.login__form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login__form label {
+  margin: var(--space-2) 0 0.3rem;
+  font-weight: 500;
+  color: var(--color-black);
+}
+
+.login__form input[type="email"],
+.login__form input[type="password"] {
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.login__form input:focus {
+  outline: 2px solid var(--color-black);
+  outline-offset: 1px;
+}
+
+.login__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 var(--space-3);
+  font-size: 0.8rem;
+}
+
+.login__form .login__remember {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.login__forgot {
+  color: var(--color-muted);
+}
+
+/* Side panel with the "create account" call to action */
+.login__new {
+  padding: var(--space-3);
+  border: 1px dotted var(--color-faint);
+  border-radius: var(--radius);
+}
+
+@media (max-width: 800px) {
+  .login__layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+}

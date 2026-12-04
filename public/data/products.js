@@ -17,6 +17,18 @@ export const products = [
   { slug: 'be-kind-ribbon', name: 'Be Kind Ribbon Pin', price: 7, category: 'cause-identity', tint: 'var(--pastel-mint)', image: 'be-kind-ribbon.png', featured: false },
 ];
 
-export const featuredProducts = products.filter((p) => p.featured);
+// Shared by every pin until real per-pin details exist.
+export const defaultDescription =
+  'A hand-designed enamel pin made to be worn on bags, jackets and hats. Placeholder description: replace with the real story behind this design.';
+
+export const defaultDetails = [
+  ['Size', '1.25 in (placeholder)'],
+  ['Finish', 'Hard enamel, gold plating'],
+  ['Backing', 'Double rubber clutch'],
+];
+
+export const findProduct = (slug) => products.find((p) => p.slug === slug);
+
+export const featuredProducts =products.filter((p) => p.featured);
 
 export const productsInCategory = (slug) => products.filter((p) => p.category === slug);

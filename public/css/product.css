@@ -1,0 +1,116 @@
+.product__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+  align-items: start;
+  margin-bottom: var(--space-5);
+}
+
+.product__art {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.product__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product__info h1 {
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  margin-bottom: var(--space-1);
+}
+
+.product__rating {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-faint);
+}
+
+.product__rating span {
+  color: var(--color-accent);
+  letter-spacing: 0.15em;
+}
+
+.product__price {
+  margin: var(--space-1) 0 var(--space-2);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+.product__form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin: var(--space-3) 0;
+  padding: var(--space-3) 0;
+  border-top: 1px dotted var(--color-faint);
+  border-bottom: 1px dotted var(--color-faint);
+}
+
+.product__form label {
+  font-weight: 500;
+  color: var(--color-black);
+}
+
+.product__form input {
+  width: 4.5rem;
+  padding: 0.7rem 0.5rem;
+  font-family: inherit;
+  text-align: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.product__details {
+  margin: 0;
+}
+
+.product__details div {
+  display: flex;
+  gap: var(--space-2);
+  padding: 0.4rem 0;
+  border-bottom: 1px dotted var(--color-border);
+}
+
+.product__details dt {
+  width: 6rem;
+  font-weight: 500;
+  color: var(--color-black);
+}
+
+.product__details dd {
+  margin: 0;
+}
+
+.product__related ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.product__related-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+}
+
+.product__missing {
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .product__layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .product__related-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
