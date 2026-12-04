@@ -1,0 +1,33 @@
+.pin-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+}
+
+.pin-card__art {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+  margin-bottom: var(--space-1);
+}
+
+.pin-card__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s;
+}
+
+.pin-card:hover .pin-card__art img {
+  transform: scale(1.04);
+}
+
+.pin-card__name {
+  font-weight: 500;
+  color: var(--color-black);
+}
+
+.pin-card__price {
+  color: var(--color-muted);
+}

@@ -1,51 +1,122 @@
-/* Shared design tokens and resets. Every page uses this file. */
+/* Shared design tokens and resets. Every page uses this file.
+   Visual language: black-and-white craft-shop minimalism, coral accent. */
 :root {
-    --color-bg: #fdf8f3;
-    --color-surface: #ffffff;
-    --color-ink: #2b2433;
-    --color-muted: #6e6678;
-    --color-accent: #e8567f;
-    --color-accent-dark: #c23c63;
-    --color-border: #eadfe6;
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-ink: #000000;
+  --color-text: #333333;
+  --color-muted: #666666;
+  --color-faint: #999999;
+  --color-accent: #ee6549;      /* coral: stars, highlights */
+  --color-navy: #141d29;        /* footer */
+  --color-slate: #242b3e;       /* countdown tiles */
+  --color-leaf: #cfe8c8;        /* promo banner */
+  --color-border: #dddddd;
 
-    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --font-display: "Trebuchet MS", "Segoe UI", sans-serif;
+  /* Pastel backdrops used for product and category art */
+  --pastel-blue: #cfe3f3;
+  --pastel-pink: #f7d6dc;
+  --pastel-mint: #d3ecdc;
+  --pastel-sage: #c9d8c0;
+  --pastel-lilac: #ddd5f0;
+  --pastel-peach: #fbe0cd;
 
-    --space-1: 0.5rem;
-    --space-2: 1rem;
-    --space-3: 1.5rem;
-    --space-4: 2.5rem;
-    --radius: 10px;
-    --max-width: 1100px;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --radius: 5px;
+  --max-width: 1100px;
 }
 
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    font-family: var(--font-body);
-    color: var(--color-ink);
-    background: var(--color-bg);
-    line-height: 1.5;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-text);
+  background: var(--color-white);
+  line-height: 1.6;
 }
 
 a {
-    color: inherit;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
 }
 
 h1,
 h2,
 h3 {
-    font-family: var(--font-display);
-    line-height: 1.2;
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  color: var(--color-ink);
+  margin: 0 0 var(--space-2);
 }
 
 .page {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: var(--space-4) var(--space-2);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-2);
+}
+
+/* Section heading: centered, bold, short underline rule beneath */
+.section-title {
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 1.15rem;
+  margin-bottom: var(--space-4);
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  margin: var(--space-1) auto 0;
+  background: var(--color-black);
+}
+
+/* Solid black button, lightly rounded */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.75rem;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--color-text);
+}
+
+/* Thin dotted rule between sections */
+.section {
+  padding: var(--space-5) var(--space-2);
+  border-bottom: 1px dotted var(--color-faint);
+}
+
+.section__inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
 }
