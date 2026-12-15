@@ -8,7 +8,7 @@ import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Profile from './pages/Profile.jsx';
 import Cart from './pages/Cart.jsx';
-import ProductPage from './product/ProductPage.jsx';
+import ProductPage from './pages/ProductPage.jsx';
 
 // Shown for any URL that doesn't match a route above
 function NotFound() {
