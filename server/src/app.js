@@ -3,6 +3,7 @@ import session from 'express-session';
 import SqliteStoreFactory from 'better-sqlite3-session-store';
 import db from '../db/database.js';
 import authRoutes from './routes/auth.routes.js';
+import cartRoutes from './routes/cart.routes.js';
 
 if (!process.env.SESSION_SECRET) {
   throw new Error('SESSION_SECRET is missing. Add it to server/.env');
@@ -35,7 +36,7 @@ app.use(session({
 }));
 
 app.use('/api/auth', authRoutes);
-// lesson 4: app.use('/api/cart', cartRoutes);
+app.use('/api/cart', cartRoutes);
 // lesson 6: Pug view engine + routes
 // deployment: serve client/dist + React fallback
 
