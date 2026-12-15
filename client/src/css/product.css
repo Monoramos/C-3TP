@@ -103,7 +103,10 @@
 .product__missing {
   text-align: center;
 }
-
+.product__status {
+  margin-top: var(--space-1);
+  font-size: 0.85rem;
+}
 @media (max-width: 800px) {
   .product__layout {
     grid-template-columns: 1fr;

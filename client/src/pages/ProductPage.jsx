@@ -1,4 +1,7 @@
-import { Link, useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
+import { useCart } from '../context/CartContext.jsx';
 import PinCard from '../components/PinCard.jsx';
 import { categories } from '../data/categories.js';
 import {
@@ -17,7 +20,31 @@ import '../css/product.css';
 export default function ProductPage() {
   const { slug } = useParams();
   const product = findProduct(slug);
+  const { user } = useAuth();
+  const { addItem } = useCart();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [status, setStatus] = useState('');
 
+  useEffect(() => setStatus(''), [slug]);
+
+  function goToLogin() {
+    navigate('/login', { state: { from: location.pathname } });
+  }
+
+  async function handleAdd(e) {
+    e.preventDefault();
+    if (!user) return goToLogin();
+
+    const quantity = Number(new FormData(e.currentTarget).get('quantity'));
+    try {
+      await addItem(product.slug, quantity);
+      setStatus(`Added ${quantity} to your cart.`);
+    } catch (err) {
+      if (err.status === 401) return goToLogin(); // session expired
+      setStatus(err.errors[0]);
+    }
+  }
   if (!product) {
     return (
       <main className="page">
@@ -66,11 +93,12 @@ export default function ProductPage() {
           <p>{product.description ?? defaultDescription}</p>
 
           {/* Plain HTML form. Real cart behavior comes in a later phase. */}
-          <form className="product__form" onSubmit={(e) => e.preventDefault()}>
+          <form className="product__form" onSubmit={handleAdd}>
             <label htmlFor="quantity">Quantity</label>
             <input id="quantity" type="number" name="quantity" min="1" max="20" defaultValue="1" />
             <button type="submit" className="btn">Add to cart</button>
           </form>
+          {status && <p className="product__status" role="status">{status}</p>}
 
           <dl className="product__details">
             {(product.details ?? defaultDetails).map(([label, value]) => (

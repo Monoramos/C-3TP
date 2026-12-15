@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import PinCard from '../components/PinCard.jsx';
-import { siteImage } from '../data/images.js';
+import { siteImage,productImage } from '../data/images.js';
 import { categories } from '../data/categories.js';
 import { featuredProducts, productsInCategory } from '../data/products.js';
 import '../css/home.css';
@@ -52,19 +52,24 @@ export default function Home() {
         <div className="section__inner">
           <h2 className="section-title">Shop by category</h2>
           <ul className="categories">
-            {categories.map((c) => (
-              <li key={c.slug}>
-                <Link to={`/shop/${c.slug}`} className="category">
-                  <span className="category__circle" style={{ background: c.tint }}>
-                    {siteImage(`categories/${c.slug}`) && (
-                      <img src={siteImage(`categories/${c.slug}`)} alt="" />
-                    )}
-                  </span>
-                  <span className="category__name">{c.name}</span>
-                  <span className="category__count">{productsInCategory(c.slug).length} items</span>
-                </Link>
-              </li>
-            ))}
+                        {categories.map((c) => {
+              // A dedicated category photo if one exists, otherwise the category's first pin
+              const img =
+                siteImage(`categories/${c.slug}`) ??
+                productImage(productsInCategory(c.slug)[0]?.image);
+
+              return (
+                <li key={c.slug}>
+                  <Link to={`/shop/${c.slug}`} className="category">
+                    <span className="category__circle" style={{ background: c.tint }}>
+                      {img && <img src={img} alt="" />}
+                    </span>
+                    <span className="category__name">{c.name}</span>
+                    <span className="category__count">{productsInCategory(c.slug).length} items</span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>

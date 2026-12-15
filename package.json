@@ -2,14 +2,23 @@
   "name": "storename-pins",
   "private": true,
   "version": "0.1.0",
-  "workspaces": ["client", "server"],
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "scripts": {
-    "dev": "npm run dev -w client",
+    "dev": "concurrently -n server,client \"npm run dev -w server\" \"npm run dev -w client\"",
     "build": "npm run build -w client"
   },
   "devDependencies": {
     "concurrently": "^9.0.0"
   },
-  "repository": { "type": "git", "url": "git+https://github.com/Monoramos/C-3TP.git" },
-  "license": "ISC"
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Monoramos/C-3TP.git"
+  },
+  "license": "ISC",
+  "allowScripts": {
+    "better-sqlite3@13.2.0": true
+  }
 }

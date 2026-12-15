@@ -1,14 +1,40 @@
 import { Link } from 'react-router-dom';
-import { cartItems, freeShippingThreshold, flatShipping } from '../data/cart.js';
+import { freeShippingThreshold, flatShipping } from '../data/cart.js'; // cartItems no longer imported
 import { findProduct } from '../data/products.js';
 import { productImage } from '../data/images.js';
+import { useAuth } from '../context/AuthContext.jsx';
+import { useCart } from '../context/CartContext.jsx';
 import '../css/cart.css';
 
 const money = (n) => `$${n.toFixed(2)}`;
 
 export default function Cart() {
+  const { user, checking } = useAuth();
+  const { items, loading, updateQuantity, removeItem } = useCart();
   // Join each cart line to its product, then compute totals.
-  const lines = cartItems
+
+  if (checking || loading) {
+    return (
+      <main className="page cart">
+        <h1 className="section-title">Your cart</h1>
+        <p className="cart__empty">Loading your cart…</p>
+      </main>
+    );
+  }
+
+  if (!user) {
+    return (
+      <main className="page cart">
+        <h1 className="section-title">Your cart</h1>
+        <p className="cart__empty">
+          <Link to="/login" state={{ from: '/cart' }}>Log in</Link> to see your cart.
+        </p>
+      </main>
+    );
+  }
+
+  // Same join as before, but from the real cart
+  const lines = items
     .map((item) => ({ ...item, product: findProduct(item.slug) }))
     .filter((line) => line.product);
 
@@ -51,7 +77,13 @@ export default function Cart() {
                     {product.name}
                   </Link>
                   <span className="cart-line__each">{money(product.price)} each</span>
-                  <button type="button" className="cart-line__remove">Remove</button>
+                  <button
+                    type="button"
+                    className="cart-line__remove"
+                    onClick={() => removeItem(product.slug).catch(() => { })}
+                  >
+                    Remove
+                  </button>
                 </div>
 
                 <label className="sr-only" htmlFor={`qty-${product.slug}`}>
@@ -63,7 +95,13 @@ export default function Cart() {
                   type="number"
                   min="1"
                   max="20"
-                  defaultValue={quantity}
+                  value={quantity}
+                  onChange={(e) => {
+                    const q = Number(e.target.value);
+                    if (Number.isInteger(q) && q >= 1 && q <= 20) {
+                      updateQuantity(product.slug, q).catch(() => { });
+                    }
+                  }}
                 />
 
                 <span className="cart-line__total">{money(product.price * quantity)}</span>

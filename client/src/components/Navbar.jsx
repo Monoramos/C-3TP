@@ -1,8 +1,19 @@
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
+import { useCart } from '../context/CartContext.jsx';
 import '../css/navbar.css';
-
 // The mobile menu is a CSS-only checkbox toggle so no state or JS logic of its own added (though subject to change)
 export default function Navbar() {
+    const { user, logout } = useAuth();
+    const { count } = useCart();
+    const navigate = useNavigate();
+
+    async function handleLogout() {
+        await logout();
+        navigate('/login');
+
+    }
+
     return (
         <header className="navbar">
             <Link to="/" className="navbar__brand">
@@ -19,9 +30,15 @@ export default function Navbar() {
             <nav className="navbar__links" aria-label="Main">
                 <NavLink to="/" end>Home</NavLink>
                 <NavLink to="/shop">Shop</NavLink>
-                <NavLink to="/profile">Profile</NavLink>
-                <NavLink to="/login">Login</NavLink>
-                <NavLink to="/cart" className="navbar__cart">Cart</NavLink>
+                <NavLink to="/profile">{user ? `Hi, ${user.firstName}` : 'Profile'}</NavLink>
+                {user ? (
+                    <button type="button" className="navbar__logout" onClick={handleLogout}>Log out</button>
+                ) : (
+                    <NavLink to="/login">Login</NavLink>
+                )}
+                <NavLink to="/cart" className="navbar__cart">
+                    Cart{count > 0 && ` (${count})`}
+                </NavLink>
             </nav>
         </header>
     );
