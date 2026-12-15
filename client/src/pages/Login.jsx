@@ -1,16 +1,43 @@
-import { Link } from 'react-router-dom';
-import '../css/auth.css';
+import { useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
 
 // Plain HTML form, no real authentication yet. Labels are tied to inputs with
 // htmlFor/id so screen readers and clicking the label both work.
 export default function Login() {
+  const { login } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [errors, setErrors] = useState([]);
+  // Filled in when Register sent us here
+  const justRegistered = location.state?.justRegistered;
+  const registeredEmail = location.state?.email ?? '';
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const { email, password } = Object.fromEntries(new FormData(e.currentTarget));
+    try {
+      await login(email, password);
+      navigate('/shop'); // demo step 1 starts here
+    } catch (err) {
+      setErrors(err.errors);
+    }
+  }
   return (
     <main className="page auth">
       <h1 className="section-title">Login</h1>
 
       <div className="auth__layout">
-        <form className="auth__form" onSubmit={(e) => e.preventDefault()}>
+        <form className="auth__form" onSubmit={handleSubmit}>
           <h2>Welcome back</h2>
+          {justRegistered && errors.length === 0 && (
+            <p className="auth__notice" role="status">Account created. Sign in to continue.</p>
+          )}
+          {errors.length > 0 && (
+            <ul className="auth__errors" role="alert">
+              {errors.map((m) => <li key={m}>{m}</li>)}
+            </ul>
+          )}
 
           <label htmlFor="login-email">Email</label>
           <input
@@ -19,6 +46,7 @@ export default function Login() {
             name="email"
             autoComplete="email"
             placeholder="you@example.com"
+            defaultValue={registeredEmail}
             required
           />
 

@@ -72,7 +72,28 @@
   height: 2px;
   background: var(--color-black);
 }
+/* Log out is a <button>, so .navbar__links a doesn't reach it.
+   These values copy the link styles above so it looks the same. */
+.navbar__logout {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 0.25rem 0;
+  font: inherit;
+  font-weight: 500;
+  color: var(--color-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
 
+.navbar__logout:hover {
+  color: var(--color-black);
+}
+
+.navbar__logout:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 2px;
+}
 @media (max-width: 640px) {
   .navbar__burger {
     display: flex;

@@ -1,15 +1,50 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext.jsx';
 import '../css/auth.css';
 import '../css/register.css';
 
 // Shares its look with Login (css/auth.css). Validation is handled by the
 // browser: required, type="email" and minLength all block a bad submit.
 export default function Register() {
+  const { register } = useAuth();                         // NEW (3)
+  const navigate = useNavigate();                         // NEW (2)
+  const [errors, setErrors] = useState([]);               // NEW (4)
+  const [busy, setBusy] = useState(false);                // NEW (5)
+
+  async function handleSubmit(e) {                        // NEW (6)
+    e.preventDefault();
+    const form = Object.fromEntries(new FormData(e.currentTarget));
+
+    if (form.password !== form.confirmPassword) {
+      setErrors(['Passwords do not match.']);
+      return;
+    }
+
+    setBusy(true);
+    try {
+      await register({
+        firstName: form.firstName,
+        lastName: form.lastName,
+        email: form.email,
+        password: form.password,
+      });
+      navigate('/login', { state: { email: form.email, justRegistered: true } });
+    } catch (err) {
+      setErrors(err.errors);
+      setBusy(false);
+    }
+  }
   return (
     <main className="page auth register">
       <h1 className="section-title">Create account</h1>
 
-      <form className="auth__form" onSubmit={(e) => e.preventDefault()}>
+      <form className="auth__form" onSubmit={handleSubmit}>{/* CHANGED (7) */}
+        {errors.length > 0 && (                              /* NEW (8) */
+          <ul className="auth__errors" role="alert">
+            {errors.map((m) => <li key={m}>{m}</li>)}
+          </ul>
+        )}
         <div className="register__names">
           <div>
             <label htmlFor="reg-first">First name</label>
@@ -64,10 +99,12 @@ export default function Register() {
           </label>
         </div>
 
-        <button type="submit" className="btn">Create account</button>
+        <button type="submit" className="btn" disabled={busy}>   {/* CHANGED (5) */}
+          {busy ? 'Creating…' : 'Create account'}
+        </button>
       </form>
 
-      <p className="register__alt">
+      <p className="register__alt">                        {/* KEEP */}
         Already have an account? <Link to="/login">Sign in</Link>
       </p>
     </main>
