@@ -18,7 +18,7 @@ export default function Login() {
     const { email, password } = Object.fromEntries(new FormData(e.currentTarget));
     try {
       await login(email, password);
-      navigate('/shop'); // demo step 1 starts here
+      navigate(location.state?.from ?? '/shop'); // demo step 1 starts here
     } catch (err) {
       setErrors(err.errors);
     }
