@@ -14,7 +14,11 @@ export function AuthProvider({ children }) {
             .catch(() => setUser(null))       // 401 just means "nobody"
             .finally(() => setChecking(false));
     }, []);
-
+    async function updateProfile(fields) {
+        const data = await api('/auth/me', { method: 'PATCH', body: fields });
+        setUser(data.user); // every component reading useAuth() updates, navbar included
+        return data.user;
+    }
     async function login(email, password) {
         const data = await api('/auth/login', { method: 'POST', body: { email, password } });
         setUser(data.user);
@@ -34,7 +38,7 @@ export function AuthProvider({ children }) {
     }
 
     return (
-        <AuthContext.Provider value={{ user, checking, login, register, logout, sessionExpired }}>
+        <AuthContext.Provider value={{ user, checking, login, register, logout, sessionExpired, updateProfile }}>
             {children}
         </AuthContext.Provider>
     );

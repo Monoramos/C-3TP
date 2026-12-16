@@ -38,7 +38,25 @@
   font-size: 0.75rem;
   color: var(--color-faint);
 }
+.profile__side nav button {
+  padding: 0.6rem 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px dotted var(--color-faint);
+  font: inherit;
+  text-align: left;
+  color: var(--color-muted);
+  cursor: pointer;
+}
 
+.profile__side nav button:hover {
+  color: var(--color-black);
+}
+
+.profile__sample {
+  font-size: 0.75rem;
+  color: var(--color-faint);
+}
 .profile__side nav {
   display: flex;
   flex-direction: column;
