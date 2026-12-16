@@ -4,11 +4,16 @@ import SqliteStoreFactory from 'better-sqlite3-session-store';
 import db from '../db/database.js';
 import authRoutes from './routes/auth.routes.js';
 import cartRoutes from './routes/cart.routes.js';
+import path from 'node:path';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
 
 if (!process.env.SESSION_SECRET) {
   throw new Error('SESSION_SECRET is missing. Add it to server/.env');
 }
-
+const here = path.dirname(fileURLToPath(import.meta.url));
+const clientDist = path.join(here, '../../client/dist');
 const SqliteStore = SqliteStoreFactory(session);
 const isProd = process.env.NODE_ENV === 'production';
 const app = express();
@@ -37,12 +42,22 @@ app.use(session({
 
 app.use('/api/auth', authRoutes);
 app.use('/api/cart', cartRoutes);
-// lesson 6: Pug view engine + routes
+
 // deployment: serve client/dist + React fallback
 
 // Unknown /api routes get JSON, not an HTML page
 app.use('/api', (req, res) => res.status(404).json({ errors: ['Not found.'] }));
+// Serve the built React app when it exists (after `npm run build`)
+if (existsSync(clientDist)) {
+  app.use(express.static(clientDist));
 
+  // Any other GET is a React page (/shop, /cart, /product/...):
+  // send index.html and let React Router pick the page
+  app.use((req, res, next) => {
+    if (req.method !== 'GET') return next();
+    res.sendFile(path.join(clientDist, 'index.html'));
+  });
+}
 // Express 5 sends errors from async routes here automatically
 app.use((err, req, res, next) => {
   console.error(err);
