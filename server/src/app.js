@@ -15,7 +15,7 @@ import cartRoutes from './routes/cart.routes.js';
 import path from 'node:path';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-
+import orderRoutes from './routes/orders.routes.js';
 
 if (!process.env.SESSION_SECRET) {
   throw new Error('SESSION_SECRET is missing. Add it to server/.env');
@@ -50,7 +50,7 @@ app.use(session({
 
 app.use('/api/auth', authRoutes);
 app.use('/api/cart', cartRoutes);
-
+app.use('/api/orders', orderRoutes);
 // deployment: serve client/dist + React fallback
 
 // Unknown /api routes get JSON, not an HTML page

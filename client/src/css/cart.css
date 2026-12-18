@@ -13,6 +13,11 @@
   align-items: start;
 }
 
+.cart__error {
+  color: #b42318;
+  margin-top: 0.5rem;
+}
+
 .cart__empty {
   text-align: center;
 }
@@ -175,8 +180,20 @@
     gap: var(--space-1) var(--space-2);
   }
 
-  .cart-line__art { grid-area: art; }
-  .cart-line__info { grid-area: info; }
-  .cart-line__qty { grid-area: qty; width: 4rem; }
-  .cart-line__total { grid-area: total; }
+  .cart-line__art {
+    grid-area: art;
+  }
+
+  .cart-line__info {
+    grid-area: info;
+  }
+
+  .cart-line__qty {
+    grid-area: qty;
+    width: 4rem;
+  }
+
+  .cart-line__total {
+    grid-area: total;
+  }
 }
