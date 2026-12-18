@@ -29,6 +29,7 @@ export function CartProvider({ children }) {
    * @return A promise that resolves after the local items are updated.
    * @throws Error If the request fails. A 401 also clears the current account in context.
    */
+
   async function send(path, options) {
     try {
       const data = await api(path, options);
@@ -49,8 +50,8 @@ export function CartProvider({ children }) {
     }
     setLoading(true);
     send('/cart')
-      .catch(/** @brief Consumes a cart load error after send handles any 401. */ () => {})
-      .finally(/** @brief Ends the loading state after the cart request settles. */ () => setLoading(false));
+      .catch(/** @brief Consumes a cart load error after send handles any 401. */() => { })
+      .finally(/** @brief Ends the loading state after the cart request settles. */() => setLoading(false));
   }, [user, checking]);
 
   /**
@@ -81,12 +82,22 @@ export function CartProvider({ children }) {
   function removeItem(slug) {
     return send(`/cart/items/${slug}`, { method: 'DELETE' });
   }
-
+  /** @brief Places an order from the whole cart and clears the local cart. */
+  async function checkout() {
+    try {
+      const data = await api('/orders', { method: 'POST' });
+      setItems([]);            // the server emptied the cart; mirror it
+      return data.order;
+    } catch (err) {
+      if (err.status === 401) sessionExpired();
+      throw err;
+    }
+  }
   /** @brief Adds each cart line’s quantity to the total pin count for the navbar. */
   const count = items.reduce((sum, i) => sum + i.quantity, 0);
 
   return (
-    <CartContext.Provider value={{ items, count, loading, addItem, updateQuantity, removeItem }}>
+    <CartContext.Provider value={{ items, count, loading, addItem, updateQuantity, removeItem, checkout }}>
       {children}
     </CartContext.Provider>
   );

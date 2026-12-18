@@ -6,7 +6,8 @@
  * @author Durand Dyer-Branch
  */
 
-import { Link } from 'react-router-dom';
+import { Link ,useNavigate} from 'react-router-dom';
+import {useState} from 'react';
 import { freeShippingThreshold, flatShipping } from '../data/cart.js'; // cartItems no longer imported
 import { findProduct } from '../data/products.js';
 import { productImage } from '../data/images.js';
@@ -27,9 +28,22 @@ const money = (n) => `$${n.toFixed(2)}`;
  */
 export default function Cart() {
   const { user, checking } = useAuth();
-  const { items, loading, updateQuantity, removeItem } = useCart();
-  // Join each cart line to its product, then compute totals.
-
+  const { items, loading, updateQuantity, removeItem, checkout } = useCart();
+  const navigate = useNavigate();
+  const [error, setError] = useState('');
+  const [placing, setPlacing] = useState(false);
+/** @brief Places the order, then sends the customer to their order history. */
+  async function handleCheckout() {
+    setError('');
+    setPlacing(true);
+    try {
+      await checkout();
+      navigate('/profile#orders');
+    } catch (err) {
+      setError(err.message);
+      setPlacing(false);
+    }
+  }
   if (checking || loading) {
     return (
       <main className="page cart">
@@ -49,7 +63,7 @@ export default function Cart() {
       </main>
     );
   }
-
+  // Join each cart line to its product, then compute totals.
   // Same join as before, but from the real cart
   const lines = items
     .map(/** @brief Looks up the product for a cart item. */ (item) => ({ ...item, product: findProduct(item.slug) }))
@@ -150,7 +164,10 @@ export default function Cart() {
           {remaining > 0 && (
             <p className="cart__note">Add {money(remaining)} more for free shipping.</p>
           )}
-          <button type="button" className="btn cart__checkout">Checkout</button>
+          <button type="button" className="btn cart__checkout" onClick={handleCheckout} disabled={placing}>
+            {placing ? 'Placing Order...' : 'Checkout'}
+          </button>
+          {error && <p className="cart__error" role="alert">{error}</p>}
           <Link to="/shop" className="cart__continue">Continue shopping</Link>
         </aside>
       </div>

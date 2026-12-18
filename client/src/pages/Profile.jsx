@@ -6,10 +6,11 @@
  * @author Durand Dyer-Branch
  */
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import PinCard from '../components/PinCard.jsx';
-import { orders, savedSlugs } from '../data/user.js'; // still sample data
+import { savedSlugs } from '../data/user.js'; // saved pins are still sample data
+import { api } from '../services/api.js';
 import { findProduct } from '../data/products.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import '../css/auth.css';
@@ -25,7 +26,15 @@ function formatMonth(sqliteDate) {
   return new Date(sqliteDate.replace(' ', 'T') + 'Z')
     .toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 }
+/** @brief Formats a whole number of cents as dollars, like 2600 → "$26.00". */
+const dollars = (cents) => `$${(cents / 100).toFixed(2)}`;
 
+/** @brief Converts a UTC SQLite timestamp into a short local date like "12/17/2026". */
+const shortDate = (sqliteDate) => new Date(sqliteDate.replace(' ', 'T') + 'Z').toLocaleDateString();
+
+/** @brief Lists an order's pins, adding (x2) when a pin was bought more than once. */
+const itemList = (order) =>
+  order.items.map((i) => (i.quantity > 1 ? `${i.name} (x${i.quantity})` : i.name)).join(', ');
 /**
  * @brief Displays the current account and its editable profile details.
  * @return The profile view, a login redirect, or null while checking the session.
@@ -36,6 +45,15 @@ export default function Profile() {
   const [editing, setEditing] = useState(false);
   const [errors, setErrors] = useState([]);
   const [savedMsg, setSavedMsg] = useState(false);
+  const [orders, setOrders] = useState([]);
+
+  /** @brief Loads the signed-in customer's order history from the server. */
+  useEffect(() => {
+    if (!user) return;                       // logged out: nothing to load
+    api('/orders')
+      .then((data) => setOrders(data.orders))
+      .catch(() => setOrders([]));
+  }, [user]);
 
   // Hooks above, decisions below (Rules of Hooks, lesson 5)
   if (checking) return null;
@@ -101,7 +119,7 @@ export default function Profile() {
               <form className="auth__form" onSubmit={handleSave}>
                 {errors.length > 0 && (
                   <ul className="auth__errors" role="alert">
-                    {errors.map(/** @brief Renders a profile error. */ (m) => <li key={m}>{m}</li>)}
+                    {errors.map(/** @brief Renders a profile error. */(m) => <li key={m}>{m}</li>)}
                   </ul>
                 )}
                 <label htmlFor="p-first">First name</label>
@@ -158,8 +176,34 @@ export default function Profile() {
 
           <section id="orders" className="profile__section">
             <h2>Order history</h2>
-            <p className="profile__sample">Sample orders: real ones appear once checkout exists.</p>
-            {/* ...the orders table stays exactly as it is... */}
+            {orders.length === 0 ? (
+              <p>No orders yet.</p>
+            ) : (
+              <table className="orders">
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Date</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {orders.map((o) => (
+                    <tr key={o.orderId}>
+                      <td data-label="Order">#{o.orderId}</td>
+                      <td data-label="Date">{shortDate(o.createdAt)}</td>
+                      <td data-label="Items">{itemList(o)}</td>
+                      <td data-label="Total">{dollars(o.totalCents)}</td>
+                      <td data-label="Status">
+                        <span className={`status status--${o.status.toLowerCase()}`}>{o.status}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
           </section>
 
           <section id="saved" className="profile__section">
