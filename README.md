@@ -14,3 +14,7 @@ Space & Cosmic: planets, astronauts, moons, constellations. Glow and glitter eff
 Dark & Occult: skulls, tarot cards, witchy imagery, gothic and spooky designs.
 Hobby & Profession: cameras, tools, gaming controllers, coding, nurse/teacher pins.
 Cause & Identity: pride, awareness ribbons, activism, mental health messages.
+
+
+Contributors Section:
+Ramon Ramos
