@@ -20,3 +20,5 @@ Contributors Section:
 Ramon Ramos
 
 Durand Dyer-branch
+
+Michael White
