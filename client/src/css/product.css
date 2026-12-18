@@ -1,3 +1,11 @@
+/**
+ * @file client/src/css/product.css
+ * @brief Styles the product detail layout, add-to-cart form, and related-pin grid.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 .product__layout {
   display: grid;
   grid-template-columns: 1fr 1fr;

@@ -1,3 +1,11 @@
+/**
+ * @file client/src/css/promo.css
+ * @brief Styles the promotional banner and sale countdown tiles.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 .promo {
   display: flex;
   align-items: center;

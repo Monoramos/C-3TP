@@ -1,3 +1,11 @@
+/**
+ * @file client/src/data/categories.js
+ * @brief Defines catalog categories, URL slugs, and display colors.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 // The ten pin categories from the README. `slug` becomes the URL: /shop/<slug>
 export const categories = [
   { slug: 'character-mascot', name: 'Character & Mascot', tint: 'var(--pastel-pink)' },

@@ -1,3 +1,11 @@
+/**
+ * @file client/src/pages/Home.jsx
+ * @brief Builds the storefront landing page with categories, featured pins, and promotional sections.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 import { Link } from 'react-router-dom';
 import PinCard from '../components/PinCard.jsx';
 import { siteImage,productImage } from '../data/images.js';
@@ -25,6 +33,10 @@ const comparison = [
   ['Pin metal', 'Recycled alloy', 'New alloy'],
 ];
 
+/**
+ * @brief Renders the storefront landing page and its catalog and promotional sections.
+ * @return The home page view.
+ */
 export default function Home() {
   return (
     <main>
@@ -42,7 +54,7 @@ export default function Home() {
 
       {/* Benefit strip */}
       <ul className="benefits">
-        {benefits.map((b) => (
+        {benefits.map(/** @brief Renders one benefit in the storefront benefit strip. */ (b) => (
           <li key={b}>{b}</li>
         ))}
       </ul>
@@ -52,7 +64,7 @@ export default function Home() {
         <div className="section__inner">
           <h2 className="section-title">Shop by category</h2>
           <ul className="categories">
-                        {categories.map((c) => {
+                        {categories.map(/** @brief Renders a category link with its image and product count. */ (c) => {
               // A dedicated category photo if one exists, otherwise the category's first pin
               const img =
                 siteImage(`categories/${c.slug}`) ??
@@ -79,7 +91,7 @@ export default function Home() {
         <div className="section__inner">
           <h2 className="section-title">Featured pins</h2>
           <ul className="featured">
-            {featuredProducts.map((p) => (
+            {featuredProducts.map(/** @brief Renders a featured pin as a catalog card. */ (p) => (
               <li key={p.slug}>
                 <PinCard product={p} />
               </li>
@@ -93,7 +105,7 @@ export default function Home() {
         <div className="section__inner">
           <h2 className="section-title">Let customers speak for us</h2>
           <ul className="reviews">
-            {reviews.map((r, i) => (
+            {reviews.map(/** @brief Renders one sample customer review. */ (r, i) => (
               <li key={i} className="review">
                 <span className="review__stars" aria-label="5 out of 5 stars">★★★★★</span>
                 <p>{r.text}</p>
@@ -117,7 +129,7 @@ export default function Home() {
               </tr>
             </thead>
             <tbody>
-              {comparison.map(([label, ours, theirs]) => (
+              {comparison.map(/** @brief Renders one product comparison row. */ ([label, ours, theirs]) => (
                 <tr key={label}>
                   <th scope="row">{label}</th>
                   <td>{ours}</td>

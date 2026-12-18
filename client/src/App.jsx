@@ -1,3 +1,11 @@
+/**
+ * @file client/src/App.jsx
+ * @brief Defines storefront page routes and the shared banner, navigation, and footer.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 import { Routes, Route, Link } from 'react-router-dom';
 import PromoBanner from './components/PromoBanner.jsx';
 import Navbar from './components/Navbar.jsx';
@@ -11,6 +19,10 @@ import Cart from './pages/Cart.jsx';
 import ProductPage from './pages/ProductPage.jsx';
 
 // Shown for any URL that doesn't match a route above
+/**
+ * @brief Renders the fallback page for an unknown storefront route.
+ * @return The fallback view with a home link.
+ */
 function NotFound() {
   return (
     <main className="page">
@@ -22,6 +34,10 @@ function NotFound() {
   );
 }
 
+/**
+ * @brief Renders the shared storefront layout and selects the page for the current route.
+ * @return The root storefront view.
+ */
 export default function App() {
   return (
     <>

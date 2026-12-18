@@ -1,3 +1,11 @@
+/**
+ * @file client/src/pages/Shop.jsx
+ * @brief Lists all pins or filters the catalog by the category in the URL.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 import { NavLink, Link, useParams } from 'react-router-dom';
 import PinCard from '../components/PinCard.jsx';
 import { categories } from '../data/categories.js';
@@ -6,9 +14,13 @@ import '../css/shop.css';
 
 // Serves both /shop (everything) and /shop/:category (one category).
 // The filter is plain links, so the URL says which category you're viewing.
+/**
+ * @brief Renders the full catalog or a category view based on the current URL.
+ * @return The shop page with filters and the matching pins or an empty state.
+ */
 export default function Shop() {
   const { category: slug } = useParams();
-  const category = categories.find((c) => c.slug === slug);
+  const category = categories.find(/** @brief Matches the URL category slug. */ (c) => c.slug === slug);
   const items = slug ? productsInCategory(slug) : products;
   const title = slug ? (category ? category.name : 'Not found') : 'All pins';
 
@@ -28,7 +40,7 @@ export default function Shop() {
             <li>
               <NavLink to="/shop" end>All pins ({products.length})</NavLink>
             </li>
-            {categories.map((c) => (
+            {categories.map(/** @brief Renders a category filter link with its product count. */ (c) => (
               <li key={c.slug}>
                 <NavLink to={`/shop/${c.slug}`}>
                   {c.name} ({productsInCategory(c.slug).length})
@@ -42,7 +54,7 @@ export default function Shop() {
           <p className="shop__count">{items.length} {items.length === 1 ? 'item' : 'items'}</p>
           {items.length > 0 ? (
             <ul className="shop__grid">
-              {items.map((p) => (
+              {items.map(/** @brief Renders one matching product as a catalog card. */ (p) => (
                 <li key={p.slug}>
                   <PinCard product={p} />
                 </li>

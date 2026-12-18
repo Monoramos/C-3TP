@@ -1,6 +1,13 @@
-// Placeholder catalog. `slug` is the product URL: /product/<slug>
-// `image` is a file name inside public/images/products/ (optional). When the
-// file doesn't exist yet, the card shows the pastel `tint` instead.
+/**
+ * @file client/src/data/products.js
+ * @brief Defines the pin catalog, product detail defaults, and catalog lookup helpers.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
+// Each slug identifies a product at /product/<slug>. Cards use the image file
+// from src/images/products/ when available and use the tint for the background.
 export const products = [
   { slug: 'sleepy-fox', name: 'Sleepy Fox Pin', price: 8, category: 'character-mascot', tint: 'var(--pastel-peach)', image: 'sleepy-fox.png', featured: false },
   { slug: 'blob-ghost', name: 'Blob Ghost Pin', price: 7, category: 'character-mascot', tint: 'var(--pastel-pink)', image: 'blob-ghost.png', featured: false },
@@ -27,8 +34,21 @@ export const defaultDetails = [
   ['Backing', 'Double rubber clutch'],
 ];
 
-export const findProduct = (slug) => products.find((p) => p.slug === slug);
+/**
+ * @brief Finds a catalog entry by its URL slug.
+ * @param slug Product slug.
+ * @return The matching pin or undefined when the slug is unknown.
+ */
+export const findProduct = (slug) => products.find(/** @brief Matches the product slug. */ (p) => p.slug === slug);
 
-export const featuredProducts =products.filter((p) => p.featured);
+export const featuredProducts =products.filter(/** @brief Keeps pins marked as featured. */ (p) => p.featured);
 
-export const productsInCategory = (slug) => products.filter((p) => p.category === slug);
+/**
+ * @brief Collects the pins in one catalog category.
+ * @param slug Category slug.
+ * @return An array of matching pins, possibly empty.
+ */
+export const productsInCategory = (slug) => products.filter(
+  /** @brief Matches pins in the requested category. */
+  (p) => p.category === slug
+);

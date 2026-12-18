@@ -1,3 +1,11 @@
+/**
+ * @file client/src/pages/Cart.jsx
+ * @brief Displays cart items and totals and lets signed-in customers change quantities or remove items.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 import { Link } from 'react-router-dom';
 import { freeShippingThreshold, flatShipping } from '../data/cart.js'; // cartItems no longer imported
 import { findProduct } from '../data/products.js';
@@ -6,8 +14,17 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import '../css/cart.css';
 
+/**
+ * @brief Formats a dollar amount with two decimal places.
+ * @param n Amount in dollars.
+ * @return The formatted price string.
+ */
 const money = (n) => `$${n.toFixed(2)}`;
 
+/**
+ * @brief Renders the customer’s cart, quantity controls, and order summary.
+ * @return The loading, signed-out, empty, or populated cart view.
+ */
 export default function Cart() {
   const { user, checking } = useAuth();
   const { items, loading, updateQuantity, removeItem } = useCart();
@@ -35,9 +52,10 @@ export default function Cart() {
 
   // Same join as before, but from the real cart
   const lines = items
-    .map((item) => ({ ...item, product: findProduct(item.slug) }))
-    .filter((line) => line.product);
+    .map(/** @brief Looks up the product for a cart item. */ (item) => ({ ...item, product: findProduct(item.slug) }))
+    .filter(/** @brief Keeps cart items with a matching catalog entry. */ (line) => line.product);
 
+  /** @brief Adds each cart line’s price times quantity to the subtotal. */
   const subtotal = lines.reduce((sum, l) => sum + l.product.price * l.quantity, 0);
   const shipping = subtotal >= freeShippingThreshold || subtotal === 0 ? 0 : flatShipping;
   const total = subtotal + shipping;
@@ -60,7 +78,7 @@ export default function Cart() {
 
       <div className="cart__layout">
         <ul className="cart__lines">
-          {lines.map(({ product, quantity }) => {
+          {lines.map(/** @brief Renders a cart line and its controls. */ ({ product, quantity }) => {
             const src = productImage(product.image);
             return (
               <li key={product.slug} className="cart-line">
@@ -80,7 +98,10 @@ export default function Cart() {
                   <button
                     type="button"
                     className="cart-line__remove"
-                    onClick={() => removeItem(product.slug).catch(() => { })}
+                    onClick={
+                      /** @brief Removes the displayed product from the cart. */
+                      () => removeItem(product.slug).catch(/** @brief Consumes a removal error. */ () => { })
+                    }
                   >
                     Remove
                   </button>
@@ -96,10 +117,10 @@ export default function Cart() {
                   min="1"
                   max="20"
                   value={quantity}
-                  onChange={(e) => {
+                  onChange={/** @brief Saves a new quantity when the input contains an integer from 1 to 20. */ (e) => {
                     const q = Number(e.target.value);
                     if (Number.isInteger(q) && q >= 1 && q <= 20) {
-                      updateQuantity(product.slug, q).catch(() => { });
+                      updateQuantity(product.slug, q).catch(/** @brief Consumes a quantity update error. */ () => { });
                     }
                   }}
                 />

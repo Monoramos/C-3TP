@@ -1,3 +1,11 @@
+/**
+ * @file client/src/css/base.css
+ * @brief Defines global design tokens, resets, and shared layout, heading, and button styles.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 /* Shared design tokens and resets. Every page uses this file.
    Visual language: black-and-white craft-shop minimalism, coral accent. */
 :root {

@@ -1,3 +1,11 @@
+/**
+ * @file client/src/css/auth.css
+ * @brief Styles shared authentication forms, validation messages, and the login page layout.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 .auth__layout {
   display: grid;
   grid-template-columns: 1.2fr 1fr;

@@ -1,3 +1,11 @@
+/**
+ * @file client/src/css/home.css
+ * @brief Styles the home page hero, category grid, reviews, comparison table, and newsletter.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 .sr-only {
   position: absolute;
   width: 1px;

@@ -1,3 +1,11 @@
+/**
+ * @file server/db/schema.sql
+ * @brief Defines the users and cart items tables and their SQLite constraints.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 CREATE TABLE IF NOT EXISTS users (
   user_id       INTEGER PRIMARY KEY AUTOINCREMENT,
   first_name    TEXT NOT NULL,
