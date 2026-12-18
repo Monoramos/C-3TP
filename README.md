@@ -1,24 +1,36 @@
-# C-3TP
+# PinsR’us (C-3TP)
 
+PinsR’us is a full-stack enamel pin storefront. Shoppers can browse pins by category, view product details, register and edit a profile, and manage a saved cart after signing in. Signed-in shoppers can place orders and view their order history.
 
-pin ideas and categories:
+[Visit the PinsR’us storefront](https://c3tp-production.up.railway.app/)
 
+## Run locally
 
-Character & Mascot: original creatures, cute animals, kawaii figures. The backbone of most pin brands.
-Pop Culture & Fandom: fan art and references to games, shows, and movies (licensing matters here if you sell).
-Text & Humor: sarcastic phrases, memes, puns, and wordplay. Cheap to design and often top sellers.
-Nature & Botanical: plants, mushrooms, flowers, crystals, insects, moths.
-Travel & Places: national parks, city skylines, landmarks, retro souvenir badge styles.
-Food & Drink: coffee, boba, sushi, snacks with faces, cocktails.
-Space & Cosmic: planets, astronauts, moons, constellations. Glow and glitter effects shine here.
-Dark & Occult: skulls, tarot cards, witchy imagery, gothic and spooky designs.
-Hobby & Profession: cameras, tools, gaming controllers, coding, nurse/teacher pins.
-Cause & Identity: pride, awareness ribbons, activism, mental health messages.
+Use Node.js 26.x and npm. From the repository root, install the dependencies and copy the example environment file.
 
+```sh
+npm ci
+cp server/.env.example server/.env
+```
 
-Contributors Section:
-Ramon Ramos
+Replace the placeholder `SESSION_SECRET` in `server/.env` with a random value. Then start the client and server together.
 
-Durand Dyer-branch
+```sh
+npm run dev
+```
 
-Michael White
+Open [http://localhost:5173](http://localhost:5173). Vite forwards `/api` requests to Express on port `3000`. The server creates the SQLite database at `server/db/app.db` on startup.
+
+To build the client and serve it through Express, run `npm run build` followed by `npm start`, then open [http://localhost:3000](http://localhost:3000).
+
+## Project structure
+
+- `client/` contains the React storefront, built with Vite, and the product catalog.
+- `server/` contains the Express API and the SQLite database setup for accounts, sessions, and carts.
+- `docs/` contains layout notes and the [application architecture report](docs/application.md), which covers API routes, database tables, and request flow.
+
+## Contributors
+
+- Ramon Ramos
+- Durand Dyer-branch
+- Michael White
