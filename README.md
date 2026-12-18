@@ -18,3 +18,4 @@ Cause & Identity: pride, awareness ribbons, activism, mental health messages.
 
 Contributors Section:
 Ramon Ramos
+Durand Dyer-branch
