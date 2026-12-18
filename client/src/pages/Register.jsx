@@ -1,3 +1,11 @@
+/**
+ * @file client/src/pages/Register.jsx
+ * @brief Renders the account-registration form and handles submission and validation feedback.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -6,12 +14,21 @@ import '../css/register.css';
 
 // Shares its look with Login (css/auth.css). Validation is handled by the
 // browser: required, type="email" and minLength all block a bad submit.
+/**
+ * @brief Renders the registration form with validation feedback and submission state.
+ * @return The account-registration view.
+ */
 export default function Register() {
   const { register } = useAuth();                         // NEW (3)
   const navigate = useNavigate();                         // NEW (2)
   const [errors, setErrors] = useState([]);               // NEW (4)
   const [busy, setBusy] = useState(false);                // NEW (5)
 
+  /**
+   * @brief Checks password confirmation, registers the account, and redirects to login on success.
+   * @param e Registration form submission event.
+   * @return A promise that resolves after handling the submission.
+   */
   async function handleSubmit(e) {                        // NEW (6)
     e.preventDefault();
     const form = Object.fromEntries(new FormData(e.currentTarget));
@@ -42,7 +59,7 @@ export default function Register() {
       <form className="auth__form" onSubmit={handleSubmit}>{/* CHANGED (7) */}
         {errors.length > 0 && (                              /* NEW (8) */
           <ul className="auth__errors" role="alert">
-            {errors.map((m) => <li key={m}>{m}</li>)}
+            {errors.map(/** @brief Renders one registration error as a list item. */ (m) => <li key={m}>{m}</li>)}
           </ul>
         )}
         <div className="register__names">

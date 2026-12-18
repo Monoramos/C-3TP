@@ -1,3 +1,11 @@
+/**
+ * @file client/src/css/profile.css
+ * @brief Styles the account sidebar, profile details, and account content panels.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 .profile__layout {
   display: grid;
   grid-template-columns: 220px 1fr;

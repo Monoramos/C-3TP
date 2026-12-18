@@ -1,3 +1,11 @@
+/**
+ * @file client/src/css/navbar.css
+ * @brief Styles the shared navigation, including the mobile menu and cart link.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 .navbar {
   position: sticky;
   top: 0;

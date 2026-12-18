@@ -1,3 +1,11 @@
+/**
+ * @file client/src/components/PinCard.jsx
+ * @brief Renders reusable catalog cards that link to individual pin pages.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 // import '../css/promo.css';
 
 // // Static flip-clock look. The numbers are placeholders: a live countdown would
@@ -28,6 +36,11 @@ import { productImage } from '../data/images.js';
 import '../css/pincard.css';
 
 // One product tile. The whole card links to that pin's product page.
+/**
+ * @brief Renders a catalog card that links to the pin detail page.
+ * @param product Catalog entry with art, tint, name, price, and slug.
+ * @return The linked product card.
+ */
 export default function PinCard({ product }) {
   const src = productImage(product.image);
 

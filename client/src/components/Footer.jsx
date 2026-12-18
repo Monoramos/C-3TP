@@ -1,6 +1,18 @@
+/**
+ * @file client/src/components/Footer.jsx
+ * @brief Provides the shared storefront footer and its shop and account links.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 import { Link } from 'react-router-dom';
 import '../css/footer.css';
 
+/**
+ * @brief Renders the brand description, shop and account links, and copyright notice.
+ * @return The storefront footer.
+ */
 export default function Footer() {
   return (
     <footer className="footer">

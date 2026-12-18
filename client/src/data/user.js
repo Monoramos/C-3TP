@@ -1,3 +1,11 @@
+/**
+ * @file client/src/data/user.js
+ * @brief Provides sample customer, order, and saved-pin data for the account UI.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 // Placeholder account data. Replaced by real data once there is a backend.
 export const user = {
   name: 'Customer Name',

@@ -1,13 +1,29 @@
+/**
+ * @file client/src/components/Navbar.jsx
+ * @brief Provides the responsive navigation, account controls, and cart count.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
 import '../css/navbar.css';
 // The mobile menu is a CSS-only checkbox toggle so no state or JS logic of its own added (though subject to change)
+/**
+ * @brief Renders navigation and updates the account controls and cart count from context.
+ * @return The storefront header and navigation.
+ */
 export default function Navbar() {
     const { user, logout } = useAuth();
     const { count } = useCart();
     const navigate = useNavigate();
 
+    /**
+     * @brief Ends the current session and opens the login page.
+     * @return A promise that resolves after sign-out and navigation.
+     */
     async function handleLogout() {
         await logout();
         navigate('/login');

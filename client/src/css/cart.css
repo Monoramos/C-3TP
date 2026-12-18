@@ -1,3 +1,11 @@
+/**
+ * @file client/src/css/cart.css
+ * @brief Styles the cart lines, quantity controls, empty states, and order summary.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 .cart__layout {
   display: grid;
   grid-template-columns: 1fr 320px;

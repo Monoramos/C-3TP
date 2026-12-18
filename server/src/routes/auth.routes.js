@@ -1,3 +1,11 @@
+/**
+ * @file server/src/routes/auth.routes.js
+ * @brief Handles registration, login, logout, session lookup, and profile updates.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 import { Router } from 'express';
 import requireLogin from '../middleware/requireLogin.js';
 import {
@@ -5,10 +13,20 @@ import {
 } from '../models/users.js';
 
 const router = Router();
+/**
+ * @brief Coerces input to a trimmed string and treats null or undefined as empty.
+ * @param v Incoming request value.
+ * @return The normalized string.
+ */
 const clean = (v) => String(v ?? '').trim();
 
 
 // PATCH /api/auth/me   { firstName, lastName, email, address }
+/**
+ * @brief Validates and saves changes to the signed-in account’s profile.
+ * @param req Express request with session user ID and profile fields.
+ * @param res Express response for the public account or validation errors.
+ */
 router.patch('/me', requireLogin, (req, res) => {
   const firstName = clean(req.body.firstName);
   const lastName = clean(req.body.lastName);
@@ -32,6 +50,11 @@ router.patch('/me', requireLogin, (req, res) => {
   res.json({ user: publicUser(user) });
 });
 // POST /api/auth/register
+/**
+ * @brief Validates registration fields, checks for a duplicate email, and creates the account.
+ * @param req Express request containing registration fields.
+ * @param res Express response for the created account or registration errors.
+ */
 router.post('/register', async (req, res) => {
     const firstName = clean(req.body.firstName);
     const lastName = clean(req.body.lastName);
@@ -54,6 +77,12 @@ router.post('/register', async (req, res) => {
 });
 
 // POST /api/auth/login
+/**
+ * @brief Verifies credentials and starts a fresh session for the account.
+ * @param req Express request with email and password.
+ * @param res Express response for the public account or invalid credentials.
+ * @param next Express continuation for session errors.
+ */
 router.post('/login', async (req, res, next) => {
     const email = clean(req.body.email).toLowerCase();
     const password = String(req.body.password ?? '');
@@ -66,6 +95,10 @@ router.post('/login', async (req, res, next) => {
     }
 
     // New session id at login, so an id issued before login can't be reused
+    /**
+     * @brief Stores the user ID in the regenerated session and returns the public account.
+     * @param err Session regeneration error, if any.
+     */
     req.session.regenerate((err) => {
         if (err) return next(err);
         req.session.userId = user.user_id;
@@ -74,6 +107,11 @@ router.post('/login', async (req, res, next) => {
 });
 
 // GET /api/auth/me  → who is logged in right now?
+/**
+ * @brief Returns the current session’s public account or a 401 with a null user.
+ * @param req Express request containing the current session.
+ * @param res Express response for the session lookup.
+ */
 router.get('/me', (req, res) => {
     const user = req.session.userId && findUserById(req.session.userId);
     if (!user) return res.status(401).json({ user: null });
@@ -81,7 +119,17 @@ router.get('/me', (req, res) => {
 });
 
 // POST /api/auth/logout
+/**
+ * @brief Destroys the current session and clears the browser session cookie.
+ * @param req Express request containing the current session.
+ * @param res Express response that clears the cookie and ends with 204.
+ * @param next Express continuation for session errors.
+ */
 router.post('/logout', (req, res, next) => {
+    /**
+     * @brief Clears the cookie and ends the response after session destruction succeeds.
+     * @param err Session destruction error, if any.
+     */
     req.session.destroy((err) => {
         if (err) return next(err);
         res.clearCookie('connect.sid');

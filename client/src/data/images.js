@@ -1,3 +1,11 @@
+/**
+ * @file client/src/data/images.js
+ * @brief Loads bundled image URLs and resolves storefront and product images by name.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 // // Loads every file in public/images/ automatically, so adding a new photo
 // // needs no code change. Vite includes these files in `npm run build`, which a
 // // plain <img src="/images/..."> would not.
@@ -30,6 +38,11 @@ const files = import.meta.glob('/src/images/**/*.{png,jpg,jpeg,webp,svg,gif}', {
   import: 'default',
 });
 
+/**
+ * @brief Finds a storefront image by trying the supported site-image extensions.
+ * @param name Image path relative to the image root, without its extension.
+ * @return The bundled image URL or null when no matching file exists.
+ */
 export function siteImage(name) {
   for (const ext of ['jpg', 'jpeg', 'png', 'webp', 'svg']) {
     const url = files[`${BASE}/${name}.${ext}`];
@@ -38,6 +51,11 @@ export function siteImage(name) {
   return null;
 }
 
+/**
+ * @brief Finds an image in the bundled product images.
+ * @param fileName Product image file name including its extension.
+ * @return The bundled product image URL or null when the file is missing.
+ */
 export function productImage(fileName) {
   return files[`${BASE}/products/${fileName}`] ?? null;
 }

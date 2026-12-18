@@ -1,3 +1,11 @@
+/**
+ * @file server/src/app.js
+ * @brief Configures Express middleware, sessions, API routers, static assets, and error responses.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 import express from 'express';
 import session from 'express-session';
 import SqliteStoreFactory from 'better-sqlite3-session-store';
@@ -46,6 +54,12 @@ app.use('/api/cart', cartRoutes);
 // deployment: serve client/dist + React fallback
 
 // Unknown /api routes get JSON, not an HTML page
+/**
+ * @brief Returns JSON for an unmatched API request that reaches the fallback.
+ * @param req Express request.
+ * @param res Express response.
+ * @return The 404 JSON response.
+ */
 app.use('/api', (req, res) => res.status(404).json({ errors: ['Not found.'] }));
 // Serve the built React app when it exists (after `npm run build`)
 if (existsSync(clientDist)) {
@@ -53,12 +67,25 @@ if (existsSync(clientDist)) {
 
   // Any other GET is a React page (/shop, /cart, /product/...):
   // send index.html and let React Router pick the page
+  /**
+   * @brief Serves the React entry document for GET requests that fall through static file serving.
+   * @param req Express request.
+   * @param res Express response used to send index.html.
+   * @param next Express continuation for other HTTP methods.
+   */
   app.use((req, res, next) => {
     if (req.method !== 'GET') return next();
     res.sendFile(path.join(clientDist, 'index.html'));
   });
 }
 // Express 5 sends errors from async routes here automatically
+/**
+ * @brief Logs an Express error and returns a generic JSON 500 response.
+ * @param err Error passed by Express.
+ * @param req Express request.
+ * @param res Express response.
+ * @param next Express continuation argument required by error middleware.
+ */
 app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).json({ errors: ['Something went wrong on the server.'] });

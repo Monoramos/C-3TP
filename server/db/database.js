@@ -1,3 +1,11 @@
+/**
+ * @file server/db/database.js
+ * @brief Opens the shared SQLite connection, enables foreign keys, and initializes the schema.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 import Database from 'better-sqlite3';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';

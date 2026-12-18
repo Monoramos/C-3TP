@@ -1,3 +1,11 @@
+/**
+ * @file client/src/css/footer.css
+ * @brief Styles the shared footer, its navigation columns, and its copyright text.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 .footer {
   background: var(--color-navy);
   color: var(--color-faint);

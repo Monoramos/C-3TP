@@ -1,3 +1,11 @@
+/**
+ * @file client/src/css/shop.css
+ * @brief Styles the shop breadcrumbs, category filters, product grid, and empty state.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 .breadcrumb {
   margin-bottom: var(--space-3);
   font-size: 0.8rem;

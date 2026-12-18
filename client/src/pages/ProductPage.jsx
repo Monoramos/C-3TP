@@ -1,3 +1,11 @@
+/**
+ * @file client/src/pages/ProductPage.jsx
+ * @brief Displays a pin by its URL slug, with related pins and an add-to-cart form.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
@@ -17,6 +25,10 @@ import '../css/product.css';
 // One template for every product. /product/mushroom-moth looks the pin up by
 // its slug and fills in the page. Adding a pin to data/products.js is enough
 // to give it a page.
+/**
+ * @brief Looks up the current pin and renders its details, cart form, and related pins.
+ * @return The product detail view or the missing-pin view.
+ */
 export default function ProductPage() {
   const { slug } = useParams();
   const product = findProduct(slug);
@@ -26,12 +38,20 @@ export default function ProductPage() {
   const location = useLocation();
   const [status, setStatus] = useState('');
 
-  useEffect(() => setStatus(''), [slug]);
+  useEffect(/** @brief Clears the previous cart message when the product slug changes. */ () => setStatus(''), [slug]);
 
+  /**
+   * @brief Opens the login page with the current product URL as the return destination.
+   */
   function goToLogin() {
     navigate('/login', { state: { from: location.pathname } });
   }
 
+  /**
+   * @brief Adds the requested quantity to the cart or redirects to login when authentication is required.
+   * @param e Add-to-cart form submission event.
+   * @return A promise that resolves after handling the submission.
+   */
   async function handleAdd(e) {
     e.preventDefault();
     if (!user) return goToLogin();
@@ -56,6 +76,7 @@ export default function ProductPage() {
     );
   }
 
+  /** @brief Looks up the displayed pin’s category for the breadcrumb. */
   const category = categories.find((c) => c.slug === product.category);
   const src = productImage(product.image);
 
@@ -64,7 +85,13 @@ export default function ProductPage() {
     ...productsInCategory(product.category),
     ...products,
   ]
-    .filter((p, i, all) => p.slug !== product.slug && all.findIndex((q) => q.slug === p.slug) === i)
+    .filter(
+      /** @brief Keeps unique suggestions and excludes the displayed pin. */
+      (p, i, all) => p.slug !== product.slug && all.findIndex(
+        /** @brief Matches the candidate slug to locate its first occurrence. */
+        (q) => q.slug === p.slug
+      ) === i
+    )
     .slice(0, 4);
 
   return (
@@ -92,7 +119,7 @@ export default function ProductPage() {
           <p className="product__price">${product.price}.00</p>
           <p>{product.description ?? defaultDescription}</p>
 
-          {/* Plain HTML form. Real cart behavior comes in a later phase. */}
+          {/* Submits the selected quantity through the cart context. */}
           <form className="product__form" onSubmit={handleAdd}>
             <label htmlFor="quantity">Quantity</label>
             <input id="quantity" type="number" name="quantity" min="1" max="20" defaultValue="1" />
@@ -101,7 +128,7 @@ export default function ProductPage() {
           {status && <p className="product__status" role="status">{status}</p>}
 
           <dl className="product__details">
-            {(product.details ?? defaultDetails).map(([label, value]) => (
+            {(product.details ?? defaultDetails).map(/** @brief Renders one product detail. */ ([label, value]) => (
               <div key={label}>
                 <dt>{label}</dt>
                 <dd>{value}</dd>
@@ -114,7 +141,7 @@ export default function ProductPage() {
       <section className="product__related">
         <h2 className="section-title">You may also like</h2>
         <ul className="product__related-grid">
-          {related.map((p) => (
+          {related.map(/** @brief Renders a related pin as a catalog card. */ (p) => (
             <li key={p.slug}>
               <PinCard product={p} />
             </li>

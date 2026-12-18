@@ -1,3 +1,11 @@
+/**
+ * @file client/src/css/register.css
+ * @brief Styles the registration form layout, password hint, and checkboxes.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 /* Single centered column instead of the login page's two-column layout */
 .register .auth__form,
 .register__alt {

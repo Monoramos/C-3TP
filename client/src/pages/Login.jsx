@@ -1,9 +1,19 @@
+/**
+ * @file client/src/pages/Login.jsx
+ * @brief Renders the sign-in form and directs customers to their next page after login.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 
-// Plain HTML form, no real authentication yet. Labels are tied to inputs with
-// htmlFor/id so screen readers and clicking the label both work.
+/**
+ * @brief Renders the login form, registration confirmation, and sign-in errors.
+ * @return The sign-in page view.
+ */
 export default function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -13,6 +23,11 @@ export default function Login() {
   const justRegistered = location.state?.justRegistered;
   const registeredEmail = location.state?.email ?? '';
 
+  /**
+   * @brief Submits the credentials and opens the intended page or shows sign-in errors.
+   * @param e Login form submission event.
+   * @return A promise that resolves after handling the submission.
+   */
   async function handleSubmit(e) {
     e.preventDefault();
     const { email, password } = Object.fromEntries(new FormData(e.currentTarget));
@@ -35,7 +50,7 @@ export default function Login() {
           )}
           {errors.length > 0 && (
             <ul className="auth__errors" role="alert">
-              {errors.map((m) => <li key={m}>{m}</li>)}
+              {errors.map(/** @brief Renders one sign-in error as a list item. */ (m) => <li key={m}>{m}</li>)}
             </ul>
           )}
 

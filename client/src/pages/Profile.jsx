@@ -1,3 +1,11 @@
+/**
+ * @file client/src/pages/Profile.jsx
+ * @brief Displays the signed-in account and lets the customer edit profile details or sign out.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import PinCard from '../components/PinCard.jsx';
@@ -8,11 +16,20 @@ import '../css/auth.css';
 import '../css/profile.css';
 
 // SQLite gives "2026-12-15 08:00:00" in UTC; make it "December 2026"
+/**
+ * @brief Converts a UTC SQLite timestamp into a localized month and year.
+ * @param sqliteDate Timestamp in SQLite’s date and time format.
+ * @return The formatted membership date.
+ */
 function formatMonth(sqliteDate) {
   return new Date(sqliteDate.replace(' ', 'T') + 'Z')
     .toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 }
 
+/**
+ * @brief Displays the current account and its editable profile details.
+ * @return The profile view, a login redirect, or null while checking the session.
+ */
 export default function Profile() {
   const { user, checking, logout, updateProfile } = useAuth();
   const navigate = useNavigate();
@@ -28,6 +45,11 @@ export default function Profile() {
   const initials = (user.firstName[0] + user.lastName[0]).toUpperCase();
   const savedPins = savedSlugs.map(findProduct).filter(Boolean);
 
+  /**
+   * @brief Saves profile changes and displays a confirmation or validation error.
+   * @param e Profile form submission event.
+   * @return A promise that resolves after handling the submission.
+   */
   async function handleSave(e) {
     e.preventDefault();
     const fields = Object.fromEntries(new FormData(e.currentTarget));
@@ -41,6 +63,10 @@ export default function Profile() {
     }
   }
 
+  /**
+   * @brief Signs the customer out and opens the login page.
+   * @return A promise that resolves after sign-out and navigation.
+   */
   async function handleLogout() {
     await logout();
     navigate('/login');
@@ -75,7 +101,7 @@ export default function Profile() {
               <form className="auth__form" onSubmit={handleSave}>
                 {errors.length > 0 && (
                   <ul className="auth__errors" role="alert">
-                    {errors.map((m) => <li key={m}>{m}</li>)}
+                    {errors.map(/** @brief Renders a profile error. */ (m) => <li key={m}>{m}</li>)}
                   </ul>
                 )}
                 <label htmlFor="p-first">First name</label>
@@ -94,7 +120,10 @@ export default function Profile() {
                 <div className="auth__actions">
                   <button type="submit" className="btn">Save</button>
                   <button type="button" className="btn btn--outline"
-                    onClick={() => { setEditing(false); setErrors([]); }}>
+                    onClick={
+                      /** @brief Closes the editor and clears form errors. */
+                      () => { setEditing(false); setErrors([]); }
+                    }>
                     Cancel
                   </button>
                 </div>
@@ -108,13 +137,19 @@ export default function Profile() {
                     <dt>Shipping address</dt>
                     <dd>
                       {user.address
-                        ? user.address.split('\n').map((line, i) => <span key={i}>{line}<br /></span>)
+                        ? user.address.split('\n').map(
+                          /** @brief Renders one address line and its line break. */
+                          (line, i) => <span key={i}>{line}<br /></span>
+                        )
                         : 'No address yet.'}
                     </dd>
                   </div>
                 </dl>
                 <button type="button" className="btn btn--outline"
-                  onClick={() => { setEditing(true); setSavedMsg(false); }}>
+                  onClick={
+                    /** @brief Opens the editor and clears the previous save confirmation. */
+                    () => { setEditing(true); setSavedMsg(false); }
+                  }>
                   Edit details
                 </button>
               </>

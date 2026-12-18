@@ -1,3 +1,11 @@
+/**
+ * @file client/src/css/pincard.css
+ * @brief Styles reusable pin cards, product art, names, and prices.
+ * @author Ramon Ramos
+ * @author Michael White
+ * @author Durand Dyer-Branch
+ */
+
 .pin-card {
   display: flex;
   flex-direction: column;
